@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мерей &amp; Тимур — Үйлену тойы | 15.08.2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes / Marck Script (для каллиграфии с кириллицей) и Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FBF8F3',
+                        paperWarm: '#F4EDE1',
+                        sand: '#C5A87E',
+                        sandDark: '#9E825B',
+                        gold: '#B6935A',
+                        goldLight: '#DEC59B',
+                        taupe: '#6E6356',
+                        ink: '#3A332C',
+                        muted: '#7D7265'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Marck Script"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'editorial': '0 18px 45px -15px rgba(110, 99, 86, 0.14)',
+                        'gold-glow': '0 10px 30px -5px rgba(182, 147, 90, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Дизайнерлік қағаз текстурасы және негізгі стильдер */
+        body {
+            background-color: #FBF8F3;
+            color: #3A332C;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 15% 10%, rgba(197, 168, 126, 0.14) 0px, transparent 50%),
+                radial-gradient(at 85% 35%, rgba(222, 197, 155, 0.18) 0px, transparent 55%),
+                radial-gradient(at 50% 85%, rgba(197, 168, 126, 0.12) 0px, transparent 50%);
+        }
+
+        /* Қағаздың нәзік түйіршікті қабаты (SVG noise overlay) */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Әйнек эффектісі (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 253, 249, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(182, 147, 90, 0.32);
+        }
+
+        /* Скролл кезіндегі жұмсақ анимация */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Айналатын дөңгелек жазу (Әуен батырмасы) */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-text {
+            animation: spinSlow 14s linear infinite;
+            transform-origin: 50% 50%;
+        }
+        .spin-paused {
+            animation-play-state: paused;
+        }
+
+        /* Алтын түйменің жұмсақ толқыны */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.65; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .music-pulse {
+            animation: pulseRing 2.2s infinite;
+        }
+
+        /* Аркалық фотоның төменгі бөлігін сүтті фонға еріту */
+        .photo-fade-bottom {
+            background: linear-gradient(to bottom, rgba(251, 248, 243, 0) 45%, rgba(251, 248, 243, 0.85) 82%, #FBF8F3 100%);
+        }
+
+        /* Қазақы ою-өрнекті жиектеме (Тайминг карточкасы үшін) */
+        .ornament-border-card {
+            background: linear-gradient(145deg, #C7AA7E 0%, #B39262 100%);
+            position: relative;
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FBF8F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A87E;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/25 selection:text-ink">
+
+    <!-- Қағаз текстурасы қабаты -->
+    <div class="paper-grain"></div>
+
+    <!-- Бұрыштардағы нәзік қазақы ұлттық ою-өрнектер (Бекітілген сәндік жақтау) -->
+    <div class="fixed top-0 left-0 w-24 h-24 sm:w-36 sm:h-36 pointer-events-none z-30 text-gold/45">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0H110C75 5 55 20 45 45C35 20 20 10 0 10V0Z" fill="currentColor" fill-opacity="0.25"/>
+            <path d="M8 8C42 8 64 22 72 48C56 38 42 38 34 52C26 38 16 32 8 34V8Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M12 62C12 42 26 28 46 28C36 42 36 56 50 64C34 72 22 70 12 62Z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>
+    </div>
+    <div class="fixed top-0 right-0 w-24 h-24 sm:w-36 sm:h-36 pointer-events-none z-30 text-gold/45 scale-x-[-1]">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 0H110C75 5 55 20 45 45C35 20 20 10 0 10V0Z" fill="currentColor" fill-opacity="0.25"/>
+            <path d="M8 8C42 8 64 22 72 48C56 38 42 38 34 52C26 38 16 32 8 34V8Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M12 62C12 42 26 28 46 28C36 42 36 56 50 64C34 72 22 70 12 62Z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- Қалқымалы хабарлама (Toast — alert() орнына) -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink/95 text-paper border border-gold/50 px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm tracking-wide opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 max-w-[92vw]">
+        <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+        <span id="toastText">Хабарлама</span>
+    </div>
+
+    <!-- Негізгі мобильді-центристік контейнер (смартфон экранындағыдай мінсіз тепе-теңдік) -->
+    <main class="relative z-20 max-w-lg mx-auto px-4 sm:px-6 pb-20">
+
+        <!-- =========================================================
+             1. БІРІНШІ ЭКРАН (HERO) — МОНОГРАММА, АРКАЛЫ ФОТО, ӘУЕН
+        ========================================================== -->
+        <section class="pt-8 sm:pt-12 pb-10 text-center flex flex-col items-center reveal active">
+            
+            <!-- Жоғарғы қазақы оюлы монограмма «M & T» -->
+            <div class="mb-5 flex flex-col items-center">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28 text-gold drop-shadow-sm" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Сыртқы қошқармүйіз өрнектер -->
+                    <path d="M70 10C76 22 90 22 96 14C94 28 82 34 70 30C58 34 46 28 44 14C50 22 64 22 70 10Z" fill="currentColor" fill-opacity="0.85"/>
+                    <path d="M70 130C76 118 90 118 96 126C94 112 82 106 70 110C58 114 46 112 44 126C50 118 64 118 70 130Z" fill="currentColor" fill-opacity="0.85"/>
+                    <path d="M14 70C26 64 26 50 18 44C32 46 38 58 34 70C38 82 32 94 18 96C26 90 26 76 14 70Z" fill="currentColor" fill-opacity="0.7"/>
+                    <path d="M126 70C114 64 114 50 122 44C108 46 102 58 106 70C102 82 108 94 122 96C114 90 114 76 126 70Z" fill="currentColor" fill-opacity="0.7"/>
+                    <!-- Нәзік шеңбер -->
+                    <circle cx="70" cy="70" r="44" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+                    <circle cx="70" cy="70" r="39" stroke="currentColor" stroke-width="0.9"/>
+                    <!-- M & T монограммасы -->
+                    <text x="70" y="77" text-anchor="middle" fill="#8D6E42" font-family="'Cormorant Garamond', serif" font-size="28" font-weight="600" letter-spacing="1">M &amp; T</text>
+                </svg>
+                <span class="text-[11px] uppercase tracking-[0.35em] text-sandDark font-medium mt-1">
+                    Сайт Шақыру
+                </span>
+            </div>
+
+            <!-- Аркалы жақтаудағы романтикалық той фотосы -->
+            <div class="relative w-full max-w-[340px] sm:max-w-[370px] mx-auto">
+                <!-- Арка жиегіндегі нәзік алтын сызық -->
+                <div class="relative rounded-t-[190px] overflow-hidden shadow-editorial border-t border-x border-gold/40 bg-paperWarm aspect-[3/4]">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85" 
+                         alt="Мерей мен Тимур — Үйлену тойы"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x800/F4EDE1/9E825B?text=Мерей+%26+Тимур';"
+                         class="w-full h-full object-cover object-center scale-[1.02] transition-transform duration-1000 hover:scale-105">
+                    
+                    <!-- Төменгі бөлігін сүтті-крем фонына жұмсақ ерітетін градиент -->
+                    <div class="photo-fade-bottom absolute inset-0 pointer-events-none"></div>
+                </div>
+
+                <!-- Фотоның төменгі жиегіне қабаттасқан каллиграфиялық есімдер -->
+                <div class="relative -mt-28 sm:-mt-32 z-10 px-2">
+                    <h1 class="font-script text-5xl sm:text-6xl text-ink leading-none drop-shadow-sm">
+                        Мерей <span class="text-gold text-4xl sm:text-5xl">&amp;</span> Тимур
+                    </h1>
+                    <p class="font-serif text-sm sm:text-base uppercase tracking-[0.32em] text-taupe font-semibold mt-3">
+                        Үйлену тойы
+                    </p>
+                    <div class="inline-flex items-center gap-3 mt-1.5">
+                        <span class="h-px w-8 bg-gold/60"></span>
+                        <span class="font-serif text-lg sm:text-xl tracking-[0.2em] text-sandDark font-medium">
+                            15.08.2027
+                        </span>
+                        <span class="h-px w-8 bg-gold/60"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дөңгелек айналмалы мәтіні бар алтын әуен батырмасы (Web Audio API) -->
+            <div class="mt-7 flex flex-col items-center">
+                <button id="musicBtn" type="button" onclick="toggleWeddingMusic()"
+                        aria-label="Әуенді қосу немесе өшіру"
+                        class="relative w-24 h-24 rounded-full flex items-center justify-center group focus:outline-none active:scale-95 transition-transform">
+                    
+                    <!-- Сыртқы пульсация сақинасы -->
+                    <span id="musicPulseRing" class="hidden music-pulse absolute inset-2 rounded-full border border-gold"></span>
+
+                    <!-- Айналатын дөңгелек мәтін SVG -->
+                    <svg id="spinningRingSvg" class="w-24 h-24 text-sandDark spin-text spin-paused" viewBox="0 0 100 100">
+                        <defs>
+                            <path id="circleTextPath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                        </defs>
+                        <text font-size="7.6" font-weight="600" letter-spacing="2.1" fill="currentColor" class="uppercase font-sans">
+                            <textPath href="#circleTextPath" startOffset="0%">
+                                • ӘУЕНДІ ҚОСУ • ӘУЕНДІ ӨШІРУ 
+                            </textPath>
+                        </text>
+                    </svg>
+
+                    <!-- Ортасындағы алтын медальон батырма -->
+                    <span class="absolute w-12 h-12 rounded-full bg-gradient-to-br from-sand to-sandDark text-white shadow-gold-glow flex items-center justify-center border border-white/60 group-hover:brightness-105 transition-all">
+                        <!-- Play иконкасы -->
+                        <svg id="iconPlay" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <!-- Pause иконкасы -->
+                        <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </span>
+                </button>
+                <span id="musicStatusHint" class="text-[11px] text-muted tracking-wider mt-1">
+                    Әуенді қосу үшін басыңыз
+                </span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. ШАҚЫРУ МӘТІНІ («ҚҰРМЕТТІ ҚОНАҚТАР!»)
+        ========================================================== -->
+        <section class="my-6 reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 shadow-editorial text-center relative overflow-hidden">
+                <!-- Жоғарғы сәндік ою -->
+                <div class="flex justify-center mb-4 text-gold">
+                    <svg class="w-20 h-7" viewBox="0 0 100 35" fill="none">
+                        <path d="M50 30C50 16 34 6 16 12C26 19 39 19 50 30Z" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M50 30C50 16 66 6 84 12C74 19 61 19 50 30Z" stroke="currentColor" stroke-width="1.2"/>
+                        <circle cx="50" cy="8" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-script text-4xl sm:text-5xl text-sandDark mb-5">
+                    Құрметті қонақтар!
+                </h2>
+
+                <p class="font-serif text-lg sm:text-xl text-ink/90 leading-relaxed font-normal">
+                    Ата-ананың аяулысы, бауырдың қадірлісі, үйдің шуақты гүлі болған 
+                    <span class="font-semibold text-sandDark">Мерей</span> қызымыз бен 
+                    <span class="font-semibold text-sandDark">Тимур</span> ұлымыздың 
+                    жаңа өмірге қадам басқалы тұрған қуанышына ортақ болып, 
+                    ақ тілекпен, ақ жол тілеп, осы айтулы күнді бірге өткізуге шақырамыз!
+                </p>
+
+                <!-- Той иелері (оңай өзгертуге болады) -->
+                <div class="mt-7 pt-5 border-t border-gold/25">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-muted mb-1">Той иелері:</p>
+                    <p class="font-serif text-xl sm:text-2xl text-ink font-semibold italic">
+                        Ерлан &amp; Гүлнар әулеті
+                    </p>
+                </div>
+
+                <!-- Төменгі бұрыштағы ою -->
+                <svg class="w-16 h-16 text-gold/30 absolute -bottom-2 -left-2 pointer-events-none" viewBox="0 0 80 80" fill="none">
+                    <path d="M0 80V10C25 15 45 35 50 60C65 65 75 72 80 80H0Z" fill="currentColor"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. ТОЙ САЛТАНАТЫ (КҮНІ, УАҚЫТЫ, МЕКЕНЖАЙЫ — АҚТӨБЕ)
+        ========================================================== -->
+        <section class="my-8 reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-9 shadow-editorial text-center">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-sandDark font-semibold mb-2">
+                    Той салтанаты
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold mb-6">
+                    Өтетін уақыты мен орны
+                </h2>
+
+                <!-- Күнтізбелік тамыз айының мини-торы -->
+                <div class="max-w-[280px] mx-auto bg-paperWarm/90 rounded-2xl p-4 border border-gold/30 mb-6">
+                    <div class="font-serif text-lg font-semibold text-sandDark uppercase tracking-widest mb-2">
+                        Тамыз • 2027
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-[10px] text-muted font-medium mb-1.5">
+                        <span>Дс</span><span>Сс</span><span>Ср</span><span>Бс</span><span>Жм</span><span>Сб</span><span class="text-sandDark font-bold">Жс</span>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-xs text-ink/80 items-center">
+                        <span class="text-muted/40">9</span>
+                        <span>10</span>
+                        <span>11</span>
+                        <span>12</span>
+                        <span>13</span>
+                        <span>14</span>
+                        <!-- 15 тамыз — Жүрекшемен белгіленген күн -->
+                        <span class="relative flex items-center justify-center w-8 h-8 mx-auto rounded-full bg-gradient-to-br from-sand to-sandDark text-white font-bold shadow-sm">
+                            15
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Нақты күн мен мейрамхана -->
+                <div class="space-y-2 mb-7">
+                    <p class="font-serif text-2xl sm:text-3xl text-ink font-semibold">
+                        15 тамыз 2027 жыл • сағат 18:00
+                    </p>
+                    <p class="text-sm sm:text-base text-taupe font-medium">
+                        Ақтөбе қаласы, <span class="text-ink font-semibold">«Amira Grand Hall»</span> мейрамханасы
+                    </p>
+                    <p id="venueAddress" class="text-xs text-muted">
+                        Ақтөбе қ., Әбілқайыр хан даңғылы / Amira Grand Hall
+                    </p>
+                </div>
+
+                <!-- Интерактивті батырмалар: 2GIS, Мекенжайды көшіру, Күнтізбеге қосу -->
+                <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <a href="https://2gis.kz/aktobe/search/Amira%20Grand%20Hall" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 px-5 py-3.5 rounded-full bg-gradient-to-r from-sand to-sandDark text-white text-xs uppercase tracking-widest font-semibold shadow-gold-glow hover:brightness-105 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>2GIS-тен ашу</span>
+                    </a>
+
+                    <button type="button" onclick="copyVenueAddress()"
+                            class="flex-1 px-5 py-3.5 rounded-full bg-paper border border-gold/50 text-ink text-xs uppercase tracking-widest font-medium hover:bg-paperWarm transition-all">
+                        Мекенжайды көшіру
+                    </button>
+                </div>
+
+                <button type="button" onclick="downloadCalendarEvent()"
+                        class="mt-3 w-full sm:w-auto px-6 py-2.5 rounded-full text-xs text-sandDark underline underline-offset-4 hover:text-ink transition-colors">
+                    + Күнтізбеге қосу (.ics)
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. ТОЙ БАҒДАРЛАМАСЫ (РЕФЕРЕНСТЕГІ АЛТЫН-ҚҰМДЫ КАРТОЧКА)
+        ========================================================== -->
+        <section class="my-8 reveal">
+            <div class="ornament-border-card rounded-3xl p-7 sm:p-10 text-white shadow-editorial overflow-hidden">
+                <!-- Сол және оң жақ шеттердегі нәзік қазақы ою жолағы -->
+                <div class="absolute inset-y-3 left-2.5 w-3 opacity-30 pointer-events-none flex flex-col justify-between">
+                    <svg class="w-full h-full" viewBox="0 0 20 200" fill="none" preserveAspectRatio="none">
+                        <path d="M10 0C18 15 2 25 10 40C18 55 2 65 10 80C18 95 2 105 10 120C18 135 2 145 10 160C18 175 2 185 10 200" stroke="white" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <div class="absolute inset-y-3 right-2.5 w-3 opacity-30 pointer-events-none flex flex-col justify-between">
+                    <svg class="w-full h-full" viewBox="0 0 20 200" fill="none" preserveAspectRatio="none">
+                        <path d="M10 0C2 15 18 25 10 40C2 55 18 65 10 80C2 95 18 105 10 120C2 135 18 145 10 160C2 175 18 185 10 200" stroke="white" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <div class="text-center mb-7">
+                    <p class="text-[11px] tracking-[0.25em] text-white/85 uppercase mb-1">15.08.2027</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl tracking-wider uppercase font-normal">
+                        Той бағдарламасы
+                    </h2>
+                    <div class="w-16 h-px bg-white/50 mx-auto mt-3"></div>
+                </div>
+
+                <!-- 2x2 уақыт кестесі (референстегі композиция бойынша) -->
+                <div class="grid grid-cols-2 gap-y-7 gap-x-4 text-center relative z-10">
+                    <div class="p-2">
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold tracking-wide">18:00</div>
+                        <div class="text-[11px] sm:text-xs uppercase tracking-widest text-white/90 mt-1.5 leading-snug">
+                            Қонақтарды<br>қарсы алу
+                        </div>
+                    </div>
+
+                    <div class="p-2">
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold tracking-wide">19:00</div>
+                        <div class="text-[11px] sm:text-xs uppercase tracking-widest text-white/90 mt-1.5 leading-snug">
+                            Тойдың<br>басталуы
+                        </div>
+                    </div>
+
+                    <div class="p-2">
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold tracking-wide">20:00</div>
+                        <div class="text-[11px] sm:text-xs uppercase tracking-widest text-white/90 mt-1.5 leading-snug">
+                            Дастарқанға<br>жайғасу
+                        </div>
+                    </div>
+
+                    <div class="p-2">
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold tracking-wide">22:00</div>
+                        <div class="text-[11px] sm:text-xs uppercase tracking-widest text-white/90 mt-1.5 leading-snug">
+                            Шығарып салу /<br>Ақ тілектер
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. КЕРІ САНАҚ ТАЙМЕРІ («ТОЙЫМЫЗҒА ДЕЙІН:»)
+        ========================================================== -->
+        <section class="my-8 reveal">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-editorial text-center">
+                <h2 class="font-serif text-xl sm:text-2xl uppercase tracking-[0.22em] text-ink font-semibold mb-6">
+                    Тойымызға дейін:
+                </h2>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 items-center max-w-sm mx-auto">
+                    <!-- Күн -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-gold/60 bg-paper flex flex-col items-center justify-center shadow-sm relative">
+                            <span class="absolute inset-1 rounded-full border border-dashed border-gold/40 pointer-events-none"></span>
+                            <span id="t-days" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-none">00</span>
+                            <span class="text-[10px] text-muted mt-0.5">күн</span>
+                        </div>
+                    </div>
+
+                    <!-- Сағат -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-gold/60 bg-paper flex flex-col items-center justify-center shadow-sm relative">
+                            <span class="absolute inset-1 rounded-full border border-dashed border-gold/40 pointer-events-none"></span>
+                            <span id="t-hours" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-none">00</span>
+                            <span class="text-[10px] text-muted mt-0.5">сағат</span>
+                        </div>
+                    </div>
+
+                    <!-- Минут -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-gold/60 bg-paper flex flex-col items-center justify-center shadow-sm relative">
+                            <span class="absolute inset-1 rounded-full border border-dashed border-gold/40 pointer-events-none"></span>
+                            <span id="t-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-none">00</span>
+                            <span class="text-[10px] text-muted mt-0.5">минут</span>
+                        </div>
+                    </div>
+
+                    <!-- Секунд -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-gold/60 bg-paper flex flex-col items-center justify-center shadow-sm relative">
+                            <span class="absolute inset-1 rounded-full border border-dashed border-gold/40 pointer-events-none"></span>
+                            <span id="t-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-sandDark leading-none">00</span>
+                            <span class="text-[10px] text-muted mt-0.5">секунд</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. ДРЕСС-КОД (ИНТЕРАКТИВТІ ТҮСТЕР ПАЛИТРАСЫ)
+        ========================================================== -->
+        <section class="my-8 reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-9 shadow-editorial text-center">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-sandDark font-semibold mb-1">
+                    Кештің сәні
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold mb-3">
+                    Дресс-код
+                </h2>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed max-w-sm mx-auto mb-6">
+                    Тойымыздың сәні мен үйлесімін сақтау үшін киім үлгісінде төмендегі нәзік реңктерді таңдауларыңызды сұраймыз:
+                </p>
+
+                <!-- Түстер шеңберлері -->
+                <div class="flex justify-center items-center gap-3 sm:gap-4 mb-5">
+                    <button type="button" onclick="pickDressColor('Сүтті-крем (Молочный)', '#F7F1E5')"
+                            class="dress-dot w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white ring-2 ring-gold shadow-md transition-transform hover:scale-110"
+                            style="background-color: #F7F1E5;" aria-label="Сүтті-крем"></button>
+
+                    <button type="button" onclick="pickDressColor('Шампань алтыны', '#EAD6B7')"
+                            class="dress-dot w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white ring-1 ring-black/10 shadow-md transition-transform hover:scale-110"
+                            style="background-color: #EAD6B7;" aria-label="Шампань"></button>
+
+                    <button type="button" onclick="pickDressColor('Зәйтүн (Оливковый)', '#6B745B')"
+                            class="dress-dot w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white ring-1 ring-black/10 shadow-md transition-transform hover:scale-110"
+                            style="background-color: #6B745B;" aria-label="Зәйтүн"></button>
+
+                    <button type="button" onclick="pickDressColor('Жылы құмды-бежевый', '#C9B194')"
+                            class="dress-dot w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white ring-1 ring-black/10 shadow-md transition-transform hover:scale-110"
+                            style="background-color: #C9B194;" aria-label="Бежевый"></button>
+
+                    <button type="button" onclick="pickDressColor('Қою шоколад', '#4E3B31')"
+                            class="dress-dot w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-white ring-1 ring-black/10 shadow-md transition-transform hover:scale-110"
+                            style="background-color: #4E3B31;" aria-label="Шоколад"></button>
+                </div>
+
+                <!-- Таңдалған реңк атауы -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paperWarm border border-gold/30 text-xs text-ink">
+                    <span id="selectedColorDot" class="w-3 h-3 rounded-full border border-black/15" style="background-color: #F7F1E5;"></span>
+                    <span id="selectedColorName" class="font-medium">Сүтті-крем (Молочный)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. САУАЛНАМА (RSVP — РЕФЕРЕНСТЕГІ СТИЛЬДЕ)
+        ========================================================== -->
+        <section id="rsvp" class="my-8 reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 shadow-editorial relative overflow-hidden">
+                <div class="text-center mb-6">
+                    <h2 class="font-script text-4xl sm:text-5xl text-sandDark mb-2">
+                        Сауалнама
+                    </h2>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-taupe font-medium">
+                        Қатысуыңызды растауды өтінеміз
+                    </p>
+                </div>
+
+                <!-- Сауалнама формасы -->
+                <form id="rsvpForm" onsubmit="submitRsvp(event)" class="space-y-5">
+                    <!-- Аты-жөніңізді жазыңыз -->
+                    <div>
+                        <label for="guestNameInput" class="block text-[11px] uppercase tracking-widest text-ink font-semibold mb-2">
+                            Аты-жөніңізді жазыңыз *
+                        </label>
+                        <input type="text" id="guestNameInput" required
+                               placeholder="Мысалы: Арман-Алия"
+                               class="w-full px-5 py-3.5 rounded-full bg-paper border border-gold/45 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sandDark focus:ring-2 focus:ring-gold/20 transition-all">
+                    </div>
+
+                    <!-- Қатысуыңыз (Радио-батырмалар) -->
+                    <div>
+                        <span class="block text-[11px] uppercase tracking-widest text-ink font-semibold mb-2.5">
+                            Қатысуыңыз:
+                        </span>
+                        <div class="space-y-2.5">
+                            <label class="flex items-center gap-3 p-3 rounded-2xl border border-gold/30 bg-paper/70 cursor-pointer hover:border-gold transition-colors">
+                                <input type="radio" name="rsvpStatus" value="Әрине, келемін!" checked
+                                       class="w-4 h-4 accent-[#9E825B] cursor-pointer">
+                                <span class="text-xs sm:text-sm text-ink tracking-wide">Әрине, келемін!</span>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 rounded-2xl border border-gold/30 bg-paper/70 cursor-pointer hover:border-gold transition-colors">
+                                <input type="radio" name="rsvpStatus" value="Жұбайыммен келемін!"
+                                       class="w-4 h-4 accent-[#9E825B] cursor-pointer">
+                                <span class="text-xs sm:text-sm text-ink tracking-wide">Жұбайыммен келемін!</span>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 rounded-2xl border border-gold/30 bg-paper/70 cursor-pointer hover:border-gold transition-colors">
+                                <input type="radio" name="rsvpStatus" value="Өкінішке орай, келе алмаймын!"
+                                       class="w-4 h-4 accent-[#9E825B] cursor-pointer">
+                                <span class="text-xs sm:text-sm text-ink tracking-wide">Өкінішке орай, келе алмаймын!</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Ақ тілегіңіз (міндетті емес) -->
+                    <div>
+                        <label for="guestWishInput" class="block text-[11px] uppercase tracking-widest text-ink font-semibold mb-2">
+                            Ақ тілегіңіз <span class="text-muted font-normal lowercase">(міндетті емес)</span>
+                        </label>
+                        <textarea id="guestWishInput" rows="2"
+                                  placeholder="Жас жұбайларға жылы лебізіңіз..."
+                                  class="w-full px-4 py-3 rounded-2xl bg-paper border border-gold/40 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sandDark transition-all"></textarea>
+                    </div>
+
+                    <!-- ЖАУАП БЕРУ батырмасы -->
+                    <div class="pt-1 text-center">
+                        <button type="submit"
+                                class="w-full sm:w-auto min-w-[210px] px-8 py-4 rounded-full bg-gradient-to-r from-sand to-sandDark text-white text-xs uppercase tracking-[0.25em] font-semibold shadow-gold-glow hover:brightness-105 active:scale-[0.98] transition-all">
+                            Жауап беру
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Жауап жіберілгеннен кейінгі алғыс терезесі -->
+                <div id="rsvpThankYouBox" class="hidden text-center py-4 space-y-4">
+                    <div class="w-14 h-14 rounded-full bg-gold/15 text-sandDark flex items-center justify-center mx-auto border border-gold/40">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-3xl text-ink font-semibold">Рақмет! Жауабыңыз қабылданды</h3>
+                    <p id="rsvpConfirmDetails" class="text-xs sm:text-sm text-muted leading-relaxed max-w-xs mx-auto"></p>
+
+                    <!-- Ұйымдастырушыға WhatsApp арқылы бірден жіберу батырмасы -->
+                    <div class="pt-2 flex flex-col gap-2.5 max-w-xs mx-auto">
+                        <a id="whatsappSendLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full px-5 py-3.5 rounded-full bg-[#2E7D5B] text-white text-xs uppercase tracking-widest font-semibold shadow hover:brightness-105 transition-all">
+                            WhatsApp-қа жіберу
+                        </a>
+                        <button type="button" onclick="resetRsvp()"
+                                class="text-xs text-sandDark underline underline-offset-4 hover:text-ink">
+                            Қайта толтыру
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Той иелеріне арналған тізімді көру/жүктеу панелі -->
+                <div class="mt-7 pt-4 border-t border-gold/25 flex items-center justify-between text-[11px] text-muted">
+                    <button type="button" onclick="toggleGuestList()" class="hover:text-ink underline">
+                        Сақталған жауаптар (<span id="guestTotalCount">0</span>)
+                    </button>
+                    <button type="button" onclick="exportGuestListTxt()" class="hover:text-ink flex items-center gap-1">
+                        <span>Тізімді жүктеу (.txt)</span>
+                    </button>
+                </div>
+
+                <div id="savedGuestsDrawer" class="hidden mt-3 space-y-2 max-h-52 overflow-y-auto"></div>
+            </div>
+        </section>
+
+        <!-- Төменгі қолтаңба -->
+        <footer class="text-center pt-6 pb-4 reveal">
+            <p class="font-script text-3xl text-sandDark">Мерей &amp; Тимур</p>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-muted mt-1">
+                Ақтөбе • 15.08.2027
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- =========================================================
+         JAVASCRIPT: ТАЙМЕР, WEB AUDIO ӘУЕН, RSVP, КҮНТІЗБЕ
+    ========================================================== -->
+    <script>
+        /* -------------------------------------------------------
+           0. БАПТАУЛАР (Ұйымдастырушының WhatsApp нөмірі)
+        -------------------------------------------------------- */
+        const ORGANIZER_WHATSAPP = '77015551508'; // '+' белгісінсіз жазылады
+        const WEDDING_TARGET_DATE = new Date('2027-08-15T18:00:00').getTime();
+        const RSVP_STORAGE_KEY = 'merey_timur_toy_rsvp_kz_2027';
+
+        /* -------------------------------------------------------
+           1. ХАБАРЛАМА (TOAST)
+        -------------------------------------------------------- */
+        let toastTimer;
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            const txt = document.getElementById('toastText');
+            txt.textContent = message;
+            box.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.add('opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        /* -------------------------------------------------------
+           2. ТІРІ КЕРІ САНАҚ ТАЙМЕРІ (15 ТАМЫЗ 2027, 18:00)
+        -------------------------------------------------------- */
+        function updateWeddingCountdown() {
+            const now = Date.now();
+            const diff = WEDDING_TARGET_DATE - now;
+
+            if (diff <= 0) {
+                document.getElementById('t-days').textContent = '00';
+                document.getElementById('t-hours').textContent = '00';
+                document.getElementById('t-minutes').textContent = '00';
+                document.getElementById('t-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('t-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('t-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('t-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateWeddingCountdown, 1000);
+        updateWeddingCountdown();
+
+        /* -------------------------------------------------------
+           3. СИНТЕЗДЕЛГЕН НӘЗІК ТОЙ ӘУЕНІ (WEB AUDIO API)
+              Сыртқы MP3 сілтемесінсіз таза фортепиано/домбыра үндестігі
+        -------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicLoopTimer = null;
+        let stepIndex = 0;
+
+        // Лирикалық пентатоникалық және классикалық арпеджио ноталары
+        const melodyNotes = [
+            293.66, 369.99, 440.00, 587.33, // Dmaj
+            246.94, 369.99, 440.00, 554.37, // Bm7
+            196.00, 293.66, 392.00, 493.88, // Gmaj
+            220.00, 329.63, 440.00, 554.37  // A6
+        ];
+
+        function triggerGentleTone(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const mainOsc = audioCtx.createOscillator();
+            const overtoneOsc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const overtoneGain = audioCtx.createGain();
+
+            mainOsc.type = 'sine';
+            overtoneOsc.type = 'triangle';
+
+            mainOsc.frequency.setValueAtTime(freq, now);
+            overtoneOsc.frequency.setValueAtTime(freq * 2, now);
+
+            gainNode.gain.setValueAtTime(0.0001, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.045, now + 0.09);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+            overtoneGain.gain.setValueAtTime(0.007, now);
+
+            mainOsc.connect(gainNode);
+            overtoneOsc.connect(overtoneGain);
+            overtoneGain.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            mainOsc.start(now);
+            overtoneOsc.start(now);
+            mainOsc.stop(now + 2.5);
+            overtoneOsc.stop(now + 2.5);
+        }
+
+        function toggleWeddingMusic() {
+            const iconPlay = document.getElementById('iconPlay');
+            const iconPause = document.getElementById('iconPause');
+            const ringSvg = document.getElementById('spinningRingSvg');
+            const pulseRing = document.getElementById('musicPulseRing');
+            const hint = document.getElementById('musicStatusHint');
+
+            if (!isMusicPlaying) {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    isMusicPlaying = true;
+                    iconPlay.classList.add('hidden');
+                    iconPause.classList.remove('hidden');
+                    ringSvg.classList.remove('spin-paused');
+                    pulseRing.classList.remove('hidden');
+                    hint.textContent = 'Әуен ойнап тұр • Өшіру үшін басыңыз';
+
+                    triggerGentleTone(melodyNotes[stepIndex % melodyNotes.length]);
+                    stepIndex++;
+
+                    musicLoopTimer = setInterval(() => {
+                        if (!isMusicPlaying) return;
+                        triggerGentleTone(melodyNotes[stepIndex % melodyNotes.length]);
+                        stepIndex++;
+                    }, 720);
+                } catch (e) {
+                    showToast('Браузер әуенді қосуға рұқсат бермеді');
+                }
+            } else {
+                isMusicPlaying = false;
+                clearInterval(musicLoopTimer);
+                iconPause.classList.add('hidden');
+                iconPlay.classList.remove('hidden');
+                ringSvg.classList.add('spin-paused');
+                pulseRing.classList.add('hidden');
+                hint.textContent = 'Әуен тоқтатылды';
+            }
+        }
+
+        /* -------------------------------------------------------
+           4. МЕКЕНЖАЙДЫ КӨШІРУ ЖӘНЕ КҮНТІЗБЕГЕ ҚОСУ (.ICS)
+        -------------------------------------------------------- */
+        function copyVenueAddress() {
+            const address = 'Ақтөбе қаласы, «Amira Grand Hall» мейрамханасы';
+            const temp = document.createElement('input');
+            temp.value = address;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Мекенжай көшірілді!');
+            } catch (e) {
+                showToast(address);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function downloadCalendarEvent() {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Merey & Timur Wedding//KZ//EN',
+                'BEGIN:VEVENT',
+                'DTSTART:20270815T130000Z',
+                'DTEND:20270815T190000Z',
+                'SUMMARY:Мерей & Тимур — Үйлену тойы',
+                'LOCATION:Ақтөбе қаласы, «Amira Grand Hall» мейрамханасы',
+                'DESCRIPTION:Мерей мен Тимурдың үйлену тойына шақырамыз! Басталуы: 18:00.',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Merey_Timur_Toy_15_08_2027.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Күнтізбе файлы жүктелді!');
+        }
+
+        /* -------------------------------------------------------
+           5. ДРЕСС-КОД ТҮСІН ТАҢДАУ
+        -------------------------------------------------------- */
+        function pickDressColor(name, hex) {
+            document.getElementById('selectedColorName').textContent = name;
+            document.getElementById('selectedColorDot').style.backgroundColor = hex;
+
+            document.querySelectorAll('.dress-dot').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-gold');
+                btn.classList.add('ring-1', 'ring-black/10');
+            });
+            event.currentTarget.classList.remove('ring-1', 'ring-black/10');
+            event.currentTarget.classList.add('ring-2', 'ring-gold');
+        }
+
+        /* -------------------------------------------------------
+           6. САУАЛНАМА (RSVP) — LOCALSTORAGE + WHATSAPP
+        -------------------------------------------------------- */
+        function loadGuests() {
+            try {
+                return JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function escapeStr(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function refreshGuestListUI() {
+            const guests = loadGuests();
+            document.getElementById('guestTotalCount').textContent = guests.length;
+
+            const drawer = document.getElementById('savedGuestsDrawer');
+            if (guests.length === 0) {
+                drawer.innerHTML = '<p class="text-xs text-center text-muted py-2">Әзірге жауаптар жоқ.</p>';
+                return;
+            }
+
+            drawer.innerHTML = guests.map((g, index) => `
+                <div class="p-3 rounded-2xl bg-paper border border-gold/25 text-xs space-y-1">
+                    <div class="flex justify-between items-center font-semibold text-ink">
+                        <span>${index + 1}. ${escapeStr(g.name)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-gold/15 text-sandDark text-[10px]">${escapeStr(g.status)}</span>
+                    </div>
+                    ${g.wish ? `<p class="italic text-muted">«${escapeStr(g.wish)}»</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function submitRsvp(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestNameInput').value.trim();
+            const status = document.querySelector('input[name="rsvpStatus"]:checked').value;
+            const wish = document.getElementById('guestWishInput').value.trim();
+
+            if (!name) {
+                showToast('Аты-жөніңізді жазыңыз');
+                return;
+            }
+
+            const record = {
+                name,
+                status,
+                wish,
+                time: new Date().toLocaleString('kk-KZ')
+            };
+
+            const list = loadGuests();
+            list.push(record);
+            localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(list));
+
+            // WhatsApp хабарлама сілтемесін дайындау
+            let waText = `Сәлеметсіз бе! Мерей мен Тимурдың тойына сауалнама:\nАты-жөнім: ${name}\nҚатысуым: ${status}`;
+            if (wish) waText += `\nАқ тілегім: ${wish}`;
+            const waUrl = `https://wa.me/${ORGANIZER_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+            document.getElementById('whatsappSendLink').href = waUrl;
+
+            // Форманы жасырып, алғыс блогын көрсету
+            document.getElementById('rsvpForm').classList.add('hidden');
+            document.getElementById('rsvpThankYouBox').classList.remove('hidden');
+            document.getElementById('rsvpConfirmDetails').textContent =
+                `${name}, сіздің «${status}» жауабыңыз сақталды. 15 тамыз күні «Amira Grand Hall» мейрамханасында күтеміз!`;
+
+            refreshGuestListUI();
+            showToast('Жауабыңыз сәтті сақталды!');
+        }
+
+        function resetRsvp() {
+            document.getElementById('rsvpForm').reset();
+            document.getElementById('rsvpThankYouBox').classList.add('hidden');
+            document.getElementById('rsvpForm').classList.remove('hidden');
+        }
+
+        function toggleGuestList() {
+            const drawer = document.getElementById('savedGuestsDrawer');
+            drawer.classList.toggle('hidden');
+            refreshGuestListUI();
+        }
+
+        function exportGuestListTxt() {
+            const guests = loadGuests();
+            if (guests.length === 0) {
+                showToast('Жүктейтін жауаптар әлі жоқ');
+                return;
+            }
+
+            let txt = 'МЕРЕЙ & ТИМУР — ҚОНАҚТАР ТІЗІМІ (15.08.2027)\n';
+            txt += '==============================================\n\n';
+            guests.forEach((g, idx) => {
+                txt += `${idx + 1}. ${g.name} — ${g.status}\n`;
+                if (g.wish) txt += `   Ақ тілек: ${g.wish}\n`;
+                txt += `   Уақыты: ${g.time}\n\n`;
+            });
+
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Qonaqtar_Tizimi_Merey_Timur.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Қонақтар тізімі жүктелді!');
+        }
+
+        /* -------------------------------------------------------
+           7. СКРОЛЛ КЕЗІНДЕГІ ЖҰМСАҚ ПАЙДА БОЛУ (INTERSECTION OBSERVER)
+        -------------------------------------------------------- */
+        window.onload = function() {
+            refreshGuestListUI();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>
